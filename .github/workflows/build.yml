@@ -1,0 +1,66 @@
+name: Build Defilade_ru (Windows)
+
+on:
+  push:
+    branches: [main, master]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x64 compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: uv sync
+
+      - name: Verify translations and patterns
+        run: uv run scripts/verify.py --allow-untranslated
+
+      - name: Run pipeline tests
+        run: uv run pytest
+
+      - name: Build hid.dll
+        run: loader\win\build_win.bat
+
+      - name: Assert hid.dll depends only on KERNEL32.dll
+        shell: pwsh
+        run: |
+          $out = dumpbin /nologo /dependents dist\hid.dll | Out-String
+          $deps = @([regex]::Matches($out, '(?m)^\s+([A-Za-z0-9._-]+\.dll)\s*$') | ForEach-Object { $_.Groups[1].Value.ToUpperInvariant() })
+          if ($deps.Count -ne 1 -or $deps[0] -ne "KERNEL32.DLL") {
+            throw "Unexpected DLL dependencies: $($deps -join ', ')"
+          }
+
+      - name: Package Windows ZIP
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.1.0-dev" }
+          uv run scripts/build.py --version $ver --download --allow-untranslated
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload hid.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: defilade-ru-hid-dll
+          path: dist/hid.dll
+
+      - name: Upload release ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: defilade-ru-win64
+          path: |
+            dist/Defilade_ru-win64-*.zip
+            dist/SHA256SUMS.txt

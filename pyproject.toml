@@ -1,0 +1,14 @@
+[project]
+name = "defilade-ru"
+version = "0.1.0"
+description = "Неофициальная русская локализация тактической игры Defilade"
+requires-python = ">=3.11"
+dependencies = [
+    "polib>=1.2.0",
+    "zstandard>=0.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]

@@ -1,0 +1,88 @@
+en	ru	status	note
+Rifleman	Стрелок	approved	Базовая пехота
+Medic	Медик/Санинструктор	approved	В коротком HUD лучше «Медик»
+Medic tent	Медпункт/Медпалатка	approved	Полевой медицинский пункт
+Engineer	Инженер/Сапер	approved	По контексту: сапер (мины/укрепления) или инженер (ремонт)
+Soldier	Боец/Солдат	approved	Одиночный военнослужащий
+Infantry	Пехота	approved	Род войск
+Squad	Отделение	approved	Базовое пехотное подразделение
+Section	Звено/Секция	approved	Если отличается от Squad
+Platoon	Взвод	approved	Подразделение
+Crew	Экипаж	approved	Экипаж бронетехники или вертолета
+Tank	Танк	approved	ОБТ
+MBT	ОБТ	approved	Основной боевой танк
+ATGM	ПТУР	approved	Противотанковая управляемая ракета
+IFV	БМП	approved	Боевая машина пехоты
+APC	БТР	approved	Бронетранспортер
+IED	СВУ	approved	Самодельное взрывное устройство
+FOB	Передовая база/ПБ	approved	В узких полях HUD можно «ПБ» или «FOB»
+Trench	Окоп/Траншея	approved	Укрепление; стрелковый окоп, противотанковый ров
+Mortar	Миномет	approved	Артиллерия
+Missile	Ракета	approved	Управляемая ракета (ПВО/ПТ)
+Rocket	Ракета/РС/Выстрел	approved	По контексту (НУРС, реактивный снаряд, выстрел РПГ)
+Helicopter	Вертолет	approved	Винтокрылая машина
+Gunship	Ударный вертолет	approved	Штурмовой/боевой вертолет
+Ammunition	Боеприпасы	approved	Полная форма
+Ammo	Боекомплект/БК	approved	В коротких HUD-полях «БК» или «Патроны»
+Magazine	Магазин	approved	Не «обойма» и не «рожок»
+Flare	ЛТЦ/Тепловые ловушки	approved	Ложные тепловые цели вертолета
+Radar	РЛС/Радар	approved	Радиолокационная станция
+Laser	Лазер	approved	Лазерный дальномер/целеуказатель
+Suppression	Подавление	approved	Огневое подавление
+Under fire	Под огнем	approved	Краткий статус в бою
+Track	Гусеница	draft	Ходовая часть техники; не применять к дорогам (dirt track)
+Tyre	Колесо/Шина	approved	Британское написание tyre
+Supply	Снабжение	approved	Логистика и тыл
+Supply Lorry	Грузовик снабжения	approved	Британское lorry
+Crate	Ящик с припасами	approved	Контейнер/ящик снабжения
+Medevac	Медэвакуация	approved	Эвакуация раненых
+Forward base	Передовая база	approved	База на линии фронта
+Outpost	Опорный пункт/Аванпост	approved	Передовой пост
+Barracks	Казармы	approved	Постройка подготовки пехоты
+Ammo truck	Грузовик с БК	approved	Подвоз боеприпасов
+Machine gun	Пулемет	approved	Легкий/тяжелый пулемет
+Artillery	Артиллерия	approved	Ствольная и реактивная артиллерия
+Air defence	ПВО	approved	Британское defence
+Air strike	Авиаудар	approved	Авиационная поддержка
+Sniper	Снайпер	approved	Снайперский расчет
+Marksman	Марксман/Снайпер отделения	approved	Стрелок с марксманской винтовкой
+Drone	Дрон/БПЛА	approved	В коротких полях «Дрон» или «БПЛА»
+FPV	FPV	approved	Сохранять как FPV-дрон / FPV
+Prisoner	Пленный	approved	Система сдачи в плен
+Ambush	Засада	approved	Режим ведения боя
+Hold fire	Не открывать огонь/Огонь не открывать	approved	Команда на запрет стрельбы
+Fire free	Огонь по готовности/Свободный огонь	approved	Команда разрешения стрельбы
+Garrison	Занять здание/Гарнизон	draft	По контексту: действие или статус
+Single player	Одиночная игра	approved	Главное меню
+Multiplayer	Сетевая игра	approved	Главное меню
+Options	Настройки	approved	Главное меню
+Settings	Настройки	approved	Экран настроек
+Resolution	Разрешение	approved	Настройки графики
+Fullscreen	Полный экран	approved	Настройки графики
+Default	По умолчанию	approved	Кнопки и значения в меню
+Replays	Повторы	approved	Записи боев
+Credits	Титры	draft	В главном меню «Титры»; в окне набора войск credits = очки/кредиты
+Tutorial	Обучение	approved	Обучающий режим
+Skirmish	Схватка	approved	Режим свободного боя
+Skirmish line	Цепь стрелков	approved	Тип боевого построения/атаки, не режим игры
+Sandbox	Песочница	approved	Режим песочницы
+Campaign	Кампания	approved	Режим кампании
+Frontlines	Линия фронта	approved	Игровой режим
+Anti-aliasing	Сглаживание	approved	Настройки графики
+Frame rate	Частота кадров	approved	Настройки графики
+Vertical sync	Вертикальная синхронизация	approved	Настройки графики
+T-72	Т-72	approved	Российская/советская техника - кириллицей
+T-90	Т-90	approved	Российская/советская техника - кириллицей
+BMP-2	БМП-2	approved	Российская/советская техника - кириллицей
+BTR-80	БТР-80	approved	Российская/советская техника - кириллицей
+MT-LB	МТ-ЛБ	approved	Российская/советская техника - кириллицей
+TOS-1A	ТОС-1А	approved	Российская/советская техника - кириллицей
+AK-74	АК-74	approved	Российское/советское оружие - кириллицей
+RPG	РПГ	approved	Граната/гранатомет
+Leopard 2A4	Leopard 2A4	approved	Западная техника - в оригинале латиницей
+Bradley	Bradley	approved	Западная техника - в оригинале латиницей
+M2 Bradley	M2 Bradley	approved	Западная техника - в оригинале латиницей
+Stryker	Stryker	approved	Западная техника - в оригинале латиницей
+Javelin	Javelin	approved	Западное вооружение - в оригинале латиницей
+Defilade	Defilade	approved	Название игры не переводится
+RBGames	RBGames	approved	Разработчик не переводится
