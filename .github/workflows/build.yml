@@ -72,20 +72,22 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: "Русификатор Defilade ${{ github.ref_name }} - Полный перевод на русский язык (100%)"
+          name: "🇷🇺 Русификатор Defilade ${{ github.ref_name }} - Полный перевод на русский язык (100%)"
           generate_release_notes: true
           body: |
-            Полный русификатор тактической игры **Defilade** (**Defilade Demo**, Steam AppID `5592220`) на русский язык (`100%` - `6 157 / 6 157` строк) со встроенным кириллическим шрифтом `Noto Sans`.
+            > ⭐ **Нравится перевод? Поставьте звезду (Star) вверху страницы [репозитория](https://github.com/mamka-sobaki/Defilade_ru)!** Это помогает другим игрокам быстрее найти русификатор! 🙏
 
-            ### Что скачивать
-            В разделе **Assets** ниже скачайте архив **`Defilade_ru-win64-${{ github.ref_name }}.zip`** *(архивы `Source code` скачивать не нужно)*.
+            Привет, командиры! 🪖 Вышел полный русификатор для тактической игры **Defilade** (**Defilade Demo**, Steam AppID `5592220`) - переведено **100% текста (`6 157 / 6 157` строк)** и встроен четкий кириллический шрифт `Noto Sans` ✨
 
-            ### Установка за 1 минуту
-            1. В Steam нажмите ПКМ по **Defilade Demo** -> **Управление** -> **Просмотреть локальные файлы**.
-            2. Откройте скачанный **`Defilade_ru-win64-${{ github.ref_name }}.zip`** и скопируйте из него **оба объекта** (`hid.dll` и папку `defilade_ru`) в папку игры, рядом с `Defilade.exe`.
-            3. Запустите игру через Steam как обычно - русский язык включится автоматически.
+            ### 📦 Что скачивать
+            Откройте раздел **Assets** чуть ниже и скачайте архив **`Defilade_ru-win64-${{ github.ref_name }}.zip`** *(файлы `Source code` скачивать не нужно - они для разработчиков)*.
 
-            [Подробная инструкция и FAQ](https://github.com/mamka-sobaki/Defilade_ru#readme)
+            ### 🛠️ Установка за 1 минуту
+            1. 📁 В **Steam** нажмите ПКМ по **Defilade Demo** -> **Управление** -> **Просмотреть локальные файлы**.
+            2. 📂 Откройте скачанный **`Defilade_ru-win64-${{ github.ref_name }}.zip`** и перетащите из него **оба элемента** (`hid.dll` и папку `defilade_ru`) прямо в папку игры, рядом с `Defilade.exe`.
+            3. 🎮 Запускайте игру через Steam как обычно - русский язык включится автоматически!
+
+            📖 [Подробная инструкция, FAQ и решение проблем](https://github.com/mamka-sobaki/Defilade_ru#readme)
           files: |
             dist/Defilade_ru-win64-${{ github.ref_name }}.zip
             dist/SHA256SUMS.txt
