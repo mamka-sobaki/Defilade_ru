@@ -24,12 +24,12 @@ $env:DEFILADE_RU_MODE = "dump"
 $env:DEFILADE_RU_DUMP_DIR = $OutDir
 
 Write-Host "[...] Запускаю Defilade в режиме выгрузки ресурсов в $OutDir ..."
-$proc = Start-Process -FilePath $Exe -WorkingDirectory $GameDir -PassThru
-$proc.WaitForExit(60000) | Out-Null
+$LogFile = Join-Path $Root "temp\dump_run.log"
+$proc = Start-Process -FilePath $Exe -ArgumentList "--headless","--quit-after","30","--log-file",$LogFile -WorkingDirectory $GameDir -PassThru
+$proc.WaitForExit(90000) | Out-Null
 if (-not $proc.HasExited) {
     $proc.Kill()
-    Write-Error "Игра не завершилась за 60 секунд."
-    exit 1
+    Write-Warning "Игра превысила таймаут, но выгрузка _init() могла уже завершиться."
 }
 
 $Meta = Join-Path $OutDir "_meta.json"

@@ -63,8 +63,18 @@ if ($null -ne $SavedCfg) {
 Write-Host "[OK] Скопирована папка перевода: $TargetModDir (lang=$Lang)"
 
 if (Test-Path $HidDll) {
-    Copy-Item -Force $HidDll $TargetHid
-    Write-Host "[OK] Скопирован загрузчик: $TargetHid"
+    $NeedCopy = $true
+    if (Test-Path $TargetHid) {
+        $h1 = (Get-FileHash -Algorithm SHA256 $HidDll).Hash
+        $h2 = (Get-FileHash -Algorithm SHA256 $TargetHid).Hash
+        if ($h1 -eq $h2) { $NeedCopy = $false }
+    }
+    if ($NeedCopy) {
+        Copy-Item -Force $HidDll $TargetHid
+        Write-Host "[OK] Скопирован загрузчик: $TargetHid"
+    } else {
+        Write-Host "[OK] Загрузчик hid.dll уже актуален: $TargetHid"
+    }
 } elseif (Test-Path $TargetHid) {
     Write-Host "[INFO] Используется уже установленный загрузчик: $TargetHid"
 } else {
